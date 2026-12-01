@@ -8,7 +8,6 @@ public class Water : MonoBehaviour
 	[SerializeField] private LayerMask layerMask;
 	private int objectCount = 0;
 	private Vector3 origionPosition;
-	const float summerDrop = 10f;
 
 	private float targetDrop = 0;
 
@@ -54,7 +53,7 @@ public class Water : MonoBehaviour
 				break;
 			case GameManager.Season.Summer:
 				Frozen(false);
-				targetDrop = summerDrop;
+				targetDrop = waterDepth - 1.5f;
 				break;
 			case GameManager.Season.Autumn:
 				Frozen(false);
@@ -108,10 +107,13 @@ public class Water : MonoBehaviour
 		int count = boxCollider2D.Overlap(filter, overlappingColliders);
 		for (int i = 0; i < count; i++)
 		{
-			print(overlappingColliders[i].GetComponent<Node2D>());
 			if (overlappingColliders[i].GetComponent<Node2D>())
 			{
 				overlappingColliders[i].GetComponent<Node2D>().froze = froze;
+				if (overlappingColliders[i].CompareTag("Player"))
+				{
+					GameManager.Instance.froze = froze;
+				}
 			}
 		}
 	}

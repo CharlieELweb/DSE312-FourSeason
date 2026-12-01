@@ -53,7 +53,7 @@ public class CameraFollow : MonoBehaviour
 
 	private void CalculateTargetPosition()
 	{
-		if (GameManager.Instance.pause)
+		if (GameManager.Instance.pause || GameManager.Instance.froze)
 		{
 			targetPosition = target.transform.position + Vector3.up * 2;
 			targetSize = 15f;
@@ -86,6 +86,12 @@ public class CameraFollow : MonoBehaviour
 			targetSize = target.GetComponent<Camera>().orthographicSize;
 			targetSmooth = target.GetComponent<CameraZone>().smooth;
 			smooth = targetSmooth;
+		}
+		else
+		{
+			targetPosition = target.transform.position;
+			targetSize = defaultSize;
+			targetSmooth = DEFAULT_SMOOTH;
 		}
 		targetPosition.z = -10;
 

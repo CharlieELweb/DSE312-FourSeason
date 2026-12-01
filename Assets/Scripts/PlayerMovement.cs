@@ -93,8 +93,10 @@ public class Player : Node2D
 		}
 		if (froze)
 		{
+
 			return;
 		}
+
 		isOnFloor = IsOnFloor();
 		groundNormalLeft = GetGroundNormalLeft();
 		groundNormalRight = GetGroundNormalRight();

@@ -45,18 +45,22 @@ public class Fumarole : MonoBehaviour
 	{
 		polygonCollider2D = GetComponentInChildren<PolygonCollider2D>();
 		particleSystem = GetComponentInChildren<ParticleSystem>();
+
+	}
+	void Start()
+	{
 		OnSeasonChanged(GameManager.Season.Spring, GameManager.Instance.season);
 	}
 
 	private Vector2 RayCast(Vector3 offset)
 	{
-		RaycastHit2D raycastHit2D = Physics2D.Raycast(transform.position + Vector3.up + offset, Vector2.up, 50f, layerMask);
+		RaycastHit2D raycastHit2D = Physics2D.Raycast(transform.position + transform.up + offset, transform.up, 50f, layerMask);
 		float dist = raycastHit2D.distance + 2.0f;
 		if (dist <= 2)
 		{
 			dist = 50f;
 		}
-		Debug.DrawRay(transform.position + offset, Vector3.up * dist, Color.red);
+		Debug.DrawRay(transform.position + offset, transform.up * dist, Color.red);
 		return new Vector2(offset.x, dist);
 	}
 
@@ -68,7 +72,7 @@ public class Fumarole : MonoBehaviour
 		};
 		for (float dx = -3; dx <= 3; dx += 0.2f)
 		{
-			points.Add(RayCast(dx * Vector3.right));
+			points.Add(RayCast(dx * transform.right));
 		}
 		polygonCollider2D.SetPath(0, points);
 

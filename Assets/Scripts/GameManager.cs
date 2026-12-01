@@ -11,6 +11,7 @@ using System.Collections;
 public class GameManager : MonoBehaviour
 {
 	public bool isTransition = false;
+	public bool froze = false;
 	public bool pause = false;
 	public bool showSeasonGroup = false;
 
@@ -84,7 +85,7 @@ public class GameManager : MonoBehaviour
 			{
 				player.GetComponent<SortingGroup>().sortingOrder = 1000;
 			}
-			targetTimeScale = 0.1f;
+			targetTimeScale = 0f;
 			if (InputManager.season.y > 0.5)
 			{
 				if (canSwap[0])
@@ -121,7 +122,15 @@ public class GameManager : MonoBehaviour
 			{
 				player.GetComponent<SortingGroup>().sortingOrder = 0;
 			}
-			targetTimeScale = 1f;
+			if (season == Season.Autumn)
+			{
+				targetTimeScale = 0.5f;
+			}
+			else
+			{
+				targetTimeScale = 1f;
+			}
+
 		}
 
 		Time.timeScale = Mathf.Lerp(Time.timeScale, targetTimeScale, 0.01f);

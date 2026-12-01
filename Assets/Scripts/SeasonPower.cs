@@ -51,13 +51,13 @@ public class SeasonPower : MonoBehaviour
 				break;
 		}
 		GameManager.Instance.pause = true;
-		GameManager.Instance.textHint.ShowInSecond("You collected the [Power of " + seasonText + "]", 5);
+		GameManager.Instance.textHint.ShowInSecond("You collected the [Power of " + seasonText + "]", 3);
 		GameManager.Instance.showSeasonGroup = true;
 
 		yield return new WaitForSeconds(1.5f);
 		GameManager.Instance.canSwap[(int)season] = true;
 		hide = true;
-		yield return new WaitForSeconds(3.5f);
+		yield return new WaitForSeconds(1.5f);
 		GameManager.Instance.pause = false;
 		GameManager.Instance.showSeasonGroup = false;
 		showHint = true;

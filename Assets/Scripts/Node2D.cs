@@ -4,7 +4,7 @@ using UnityEngine;
 public class Node2D : MonoBehaviour
 {
 	public Rigidbody2D rigidbody2D;
-	private BoxCollider2D boxCollider2D;
+	private Collider2D boxCollider2D;
 	[SerializeField]
 	private LayerMask groundLayer;
 	private float stepHeight = 1.5f;
@@ -14,6 +14,10 @@ public class Node2D : MonoBehaviour
 	{
 		rigidbody2D = GetComponent<Rigidbody2D>();
 		boxCollider2D = GetComponent<BoxCollider2D>();
+		if (!boxCollider2D)
+		{
+			boxCollider2D = GetComponent<CapsuleCollider2D>();
+		}
 	}
 
 	protected virtual void FixedUpdate()

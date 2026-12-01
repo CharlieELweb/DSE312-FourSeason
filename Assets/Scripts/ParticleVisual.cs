@@ -21,7 +21,6 @@ public class ParticleVisual : MonoBehaviour
 		particleSystem = GetComponent<ParticleSystem>();
 		particleMaterial = particleSystem.GetComponent<ParticleSystemRenderer>().material;
 		particleMaterial.color = new Color(1, 1, 1, show ? 1 : 0);
-		OnSeasonChanged(GameManager.Season.Spring, GameManager.Instance.season);
 	}
 
 	void Start()

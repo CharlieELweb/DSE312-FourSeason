@@ -140,7 +140,7 @@ GameObject:
   - component: {fileID: 459450272092296827}
   - component: {fileID: 8343614204104891904}
   - component: {fileID: 2394970404549926106}
-  - component: {fileID: 6823193788856464467}
+  - component: {fileID: 6099255766105119500}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -262,8 +262,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   turnDustParticle: {fileID: 6136904777321640600, guid: 0089bae10dc5043f3b5c9484a9660de3, type: 3}
   jumpDustParticle: {fileID: 6136904777321640600, guid: 7eee6c6ee55a44e67802b0eed7129b7e, type: 3}
---- !u!61 &6823193788856464467
-BoxCollider2D:
+--- !u!70 &6099255766105119500
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -297,17 +297,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 2.5}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 2, y: 5}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &7413731550297651147
 GameObject:
   m_ObjectHideFlags: 0

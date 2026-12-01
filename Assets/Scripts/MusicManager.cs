@@ -29,7 +29,7 @@ public class MusicManager : MonoBehaviour
 	{
 		if (GameManager.Instance.isTransition)
 		{
-			audioSource.volume = Mathf.MoveTowards(audioSource.volume, 0, Time.deltaTime / 10f);
+			audioSource.volume = Mathf.MoveTowards(audioSource.volume, 0, Time.deltaTime);
 		}
 		else if (GameManager.Instance.pause)
 		{
