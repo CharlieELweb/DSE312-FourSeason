@@ -73,16 +73,31 @@ public class SeasonPower : MonoBehaviour
 		}
 		if (showHint)
 		{
-			GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"Right Stick All\"> Change Season";
-			// if (InputManager.IsChangePressed)
-			// {
 
-			// }
-			// else
-			// {
-			// 	GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"ZL\"> Change Season";
+			if (InputManager.IsChangePressed)
+			{
+				switch (season)
+				{
+					case GameManager.Season.Spring:
+						GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"X\"> Change Season";
+						break;
+					case GameManager.Season.Summer:
+						GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"A\"> Change Season";
+						break;
+					case GameManager.Season.Autumn:
+						GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"B\"> Change Season";
+						break;
+					case GameManager.Season.Winter:
+						GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"Y\"> Change Season";
+						break;
+				}
 
-			// }
+			}
+			else
+			{
+				GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"ZL\"> Change Season";
+
+			}
 			if (GameManager.Instance.season == season)
 			{
 				GameManager.Instance.textHint.Hide();

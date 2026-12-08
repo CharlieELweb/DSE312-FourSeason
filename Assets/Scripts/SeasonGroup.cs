@@ -41,7 +41,7 @@ public class SeasonGroup : MonoBehaviour
 			}
 
 		}
-		else if (InputManager.IsChangePressed || InputManager.season.magnitude > 0.1f)
+		else if (InputManager.IsChangePressed)
 		{
 			targetAlpha = 1;
 			targetScale = Vector3.one;

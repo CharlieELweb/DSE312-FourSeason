@@ -80,9 +80,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1487525405
-  m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingLayerID: -2106023723
+  m_SortingLayer: 2
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5213229242370633579, guid: da7fe9427184a44de8e23bd1681fabbf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -171,14 +171,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: -1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 000000001dd6a958d5a07882bd4ff99b
+  m_ApplyToSortingLayers: 1dd6a958
   m_ShapePath:
   - {x: -0.60499954, y: -2.49, z: 0}
   - {x: -0.60499954, y: 2.4899998, z: 0}

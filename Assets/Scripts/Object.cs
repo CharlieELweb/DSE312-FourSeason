@@ -10,7 +10,7 @@ public class Object : Node2D
 		base.FixedUpdate();
 		if (IsOnFloor())
 		{
-			rigidbody2D.linearDamping = 10;
+			rigidbody2D.linearDamping = 5;
 		}
 		else
 		{

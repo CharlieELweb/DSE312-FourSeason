@@ -25,7 +25,7 @@ public class Player : Node2D
 	private PlayerData playerData;
 
 	public bool isOnFloor;
-	public Vector3 groundNormalLeft, groundNormalRight;
+	public Vector3 groundNormalLeft, groundNormalRight, groundNormal;
 
 	private float coyoteTimer = 0;
 	private float jumpBufferTimer = 0;
@@ -87,6 +87,11 @@ public class Player : Node2D
 	protected override void FixedUpdate()
 	{
 		base.FixedUpdate();
+		if (rigidbody2D.bodyType == RigidbodyType2D.Dynamic)
+		{
+			rigidbody2D.linearVelocityX = Math.Clamp(rigidbody2D.linearVelocityX, -playerData.maxSpeed, playerData.maxSpeed);
+		}
+
 		if (GameManager.Instance.pause)
 		{
 			return;
@@ -98,35 +103,69 @@ public class Player : Node2D
 		}
 
 		isOnFloor = IsOnFloor();
+		groundNormal = (GetGroundNormalLeft() + GetGroundNormalRight()) / 2f;
 		groundNormalLeft = GetGroundNormalLeft();
 		groundNormalRight = GetGroundNormalRight();
-		if (IsOnWallRight() && InputManager.movement.x > 0 || IsOnWallLeft() && InputManager.movement.x < 0)
-		{
-			rigidbody2D.AddForceX(1000 * InputManager.movement.x);
-		}
+		// if (IsOnWallRight() && InputManager.movement.x > 0 || IsOnWallLeft() && InputManager.movement.x < 0)
+		// {
+		// 	rigidbody2D.AddForceX(1000 * InputManager.movement.x);
+		// }
 		switch (currentPlayerState)
 		{
 			case PlayerState.Idle:
-				if (groundNormalLeft == groundNormalRight)
-				{
-					rigidbody2D.AddForce(-(groundNormalLeft + groundNormalRight).normalized * 300);
-				}
-				if (!isOnFloor)
+				// if (groundNormalLeft == groundNormalRight)
+				// {
+				// 	rigidbody2D.AddForce(-(groundNormalLeft + groundNormalRight).normalized * 300);
+				// }
+				if (!isOnFloor && !IsOnSlope())
 				{
 					StartCoyoteTimer();
 					ChangeToState(PlayerState.Fall);
 				}
+				if (MathF.Abs(GetGroundHeight()) < 1f) transform.position = transform.position + Vector3.up * GetGroundHeight();
 				break;
 			case PlayerState.Run:
-				Move(InputManager.movement.x, playerData.groundAccelaration, playerData.groundDecelaration);
-				if (groundNormalLeft == groundNormalRight)
+				if (MathF.Abs(GetGroundHeight()) < 1f) transform.position = transform.position + Vector3.up * GetGroundHeight();
+				if (!IsOnSlope())
 				{
-					rigidbody2D.AddForce(-(groundNormalLeft + groundNormalRight).normalized * 300);
+					Move(InputManager.movement.x, playerData.groundAccelaration, playerData.groundDecelaration);
+					// if (IsOnWallLeft() && InputManager.movement.x < 0)
+					// {
+					// 	rigidbody2D.linearVelocityX = 0;
+					// }
+					// else if (IsOnWallRight() && InputManager.movement.x > 0)
+					// {
+					// 	rigidbody2D.linearVelocityX = 0;
+					// }
+					// else
+					// {
+
+					// }
+					// rigidbody2D.bodyType = RigidbodyType2D.Dynamic;
+
 				}
-				if (!isOnFloor)
+				else
+				{
+					Move(InputManager.movement.x * 0.7f, playerData.groundAccelaration, playerData.groundDecelaration);
+
+				}
+
+
+				// if (groundNormalLeft == groundNormalRight)
+				// {
+				// 	rigidbody2D.AddForce(-(groundNormalLeft + groundNormalRight).normalized * 300);
+				// }
+				if (!isOnFloor && !IsOnSlope())
 				{
 					StartCoyoteTimer();
 					ChangeToState(PlayerState.Fall);
+				}
+				if (!isOnFloor)
+				{
+					if (rigidbody2D.linearVelocityY > 0)
+					{
+						rigidbody2D.linearVelocityY = 0;
+					}
 				}
 				if (rigidbody2D.linearVelocityX == 0)
 				{

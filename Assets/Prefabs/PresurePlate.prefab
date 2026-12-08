@@ -80,9 +80,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: -2106023723
+  m_SortingLayer: 2
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2444236786725361050, guid: 6fa884527168d4d26beb838f2757b70c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e02b2af072bd4228ab1dbe2c8dfec45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  isOn: 0
 --- !u!1 &4599407755984231418
 GameObject:
   m_ObjectHideFlags: 0

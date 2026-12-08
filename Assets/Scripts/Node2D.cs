@@ -14,10 +14,10 @@ public class Node2D : MonoBehaviour
 	{
 		rigidbody2D = GetComponent<Rigidbody2D>();
 		boxCollider2D = GetComponent<BoxCollider2D>();
-		if (!boxCollider2D)
-		{
-			boxCollider2D = GetComponent<CapsuleCollider2D>();
-		}
+		// if (!boxCollider2D)
+		// {
+		// 	boxCollider2D = GetComponent<CapsuleCollider2D>();
+		// }
 	}
 
 	protected virtual void FixedUpdate()
@@ -52,6 +52,11 @@ public class Node2D : MonoBehaviour
 
 	}
 
+	public bool IsOnSlope()
+	{
+		return !(MathF.Abs(GetGroundNormalLeft().x) <= 0.1f && MathF.Abs(GetGroundNormalRight().x) <= 0.1f);
+	}
+
 	public Vector3 GetGroundNormalLeft()
 	{
 		return GetGroundNormal(Vector3.left);
@@ -68,13 +73,19 @@ public class Node2D : MonoBehaviour
 			offset * (boxCollider2D.bounds.size.x / 2 + 0.5f),
 			Color.orange
 		);
-		return Physics2D.Raycast(
+		RaycastHit2D raycastHit2D = Physics2D.Raycast(
 			boxCollider2D.bounds.center + (boxCollider2D.bounds.size.y / 2 - 0.1f) * Vector3.down,
 			offset,
 			boxCollider2D.bounds.size.x / 2 + 0.5f,
 			groundLayer
-		).normal;
+		);
+		if (raycastHit2D.collider == null)
+		{
+			return Vector3.up;
+		}
+		return raycastHit2D.normal;
 	}
+
 	public float GetWallHeight(Vector3 offset)
 	{
 		Debug.DrawRay(
@@ -92,16 +103,25 @@ public class Node2D : MonoBehaviour
 	public Vector3 GetGroundNormal(Vector3 offset)
 	{
 		Debug.DrawRay(
-			boxCollider2D.bounds.center + (boxCollider2D.bounds.size.y / 2 - 0.05f) * Vector3.down + (boxCollider2D.bounds.size.x / 2 + 0.1f) * offset,
-			Vector2.down * 0.5f,
+			boxCollider2D.bounds.center + (boxCollider2D.bounds.size.y / 2 - 2f) * Vector3.down + (boxCollider2D.bounds.size.x / 2 + 0.1f) * offset,
+			Vector2.down * 5f,
 			Color.pink
 		);
 		return Physics2D.Raycast(
-			boxCollider2D.bounds.center + (boxCollider2D.bounds.size.y / 2 - 0.05f) * Vector3.down + (boxCollider2D.bounds.size.x / 2 + 0.1f) * offset,
+			boxCollider2D.bounds.center + (boxCollider2D.bounds.size.y / 2 - 2f) * Vector3.down + (boxCollider2D.bounds.size.x / 2 + 0.1f) * offset,
 			Vector2.down,
-			0.5f,
+			5f,
 			groundLayer
 		).normal;
+	}
+	public float GetGroundHeight()
+	{
+		return 5 - Physics2D.Raycast(
+			boxCollider2D.bounds.center + (boxCollider2D.bounds.size.y / 2 - 5f) * Vector3.down,
+			Vector2.down,
+			20f,
+			groundLayer
+		).distance;
 	}
 	public GameObject GetFloor()
 	{
@@ -126,25 +146,26 @@ public class Node2D : MonoBehaviour
 	}
 	public bool IsOnWall()
 	{
+
 		return IsOnWallLeft() || IsOnWallRight();
 	}
 	public bool IsOnWallLeft()
 	{
-		return Mathf.Abs(GetWallNormal(Vector2.left).y) < 0.01f && BoxCast(Vector2.left, 0.1f, groundLayer).Length > 0;
+		return Mathf.Abs(GetWallNormal(Vector2.left).y) < 0.01f && BoxCast(Vector2.left, 0.3f, groundLayer).Length > 0;
 	}
 	public bool IsOnWallRight()
 	{
-		return Mathf.Abs(GetWallNormal(Vector2.right).y) < 0.01f && BoxCast(Vector2.right, 0.1f, groundLayer).Length > 0;
+		return Mathf.Abs(GetWallNormal(Vector2.right).y) < 0.01f && BoxCast(Vector2.right, 0.3f, groundLayer).Length > 0;
 	}
 	public RaycastHit2D[] BoxCast(Vector2 direction, float distance, LayerMask layer)
 	{
 		Color debugColor = Color.red;
 		RaycastHit2D[] raycastHit2D = Physics2D.BoxCastAll(
 			boxCollider2D.bounds.center,
-			boxCollider2D.bounds.size - Vector3.one * 0.01f,
+			boxCollider2D.bounds.size - Vector3.one * 0.2f,
 			0f,
 			direction,
-			distance,
+			distance + 0.1f,
 			layer);
 
 		if (raycastHit2D.Length == 0 || (raycastHit2D.Length == 1 && raycastHit2D[0].collider.gameObject == gameObject))
@@ -154,7 +175,7 @@ public class Node2D : MonoBehaviour
 		}
 
 		DrawBox(boxCollider2D.bounds.center,
-			boxCollider2D.bounds.size - Vector3.one * 0.01f,
+			boxCollider2D.bounds.size - Vector3.one * 0.1f,
 			0f,
 			direction,
 			distance,

@@ -48,7 +48,7 @@ AreaEffector2D:
     m_Bits: 256
   m_UseGlobalAngle: 0
   m_ForceAngle: 90
-  m_ForceMagnitude: 1000
+  m_ForceMagnitude: 750
   m_ForceVariation: 0
   m_ForceTarget: 0
   m_LinearDamping: 0
@@ -182,8 +182,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -2106023723
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5621873082948854031, guid: 661cf5ebf20b64c9e8ad809154e2e6e1, type: 3}

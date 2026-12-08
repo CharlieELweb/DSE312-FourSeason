@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
 		yield return new WaitForSeconds(1f);
 		AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
 		yield return asyncLoad.isDone;
-		yield return new WaitForSeconds(0.01f);
+		yield return new WaitForSeconds(0.05f);
 		player.transform.position = playerPosition;
 		transition.SetTrigger("End");
 
@@ -79,7 +79,7 @@ public class GameManager : MonoBehaviour
 		{
 			targetTimeScale = 1f;
 		}
-		else if (InputManager.IsChangePressed || InputManager.season.magnitude > 0.1f)
+		else if (InputManager.IsChangePressed)
 		{
 			if (player)
 			{

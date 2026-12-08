@@ -155,12 +155,12 @@ TextureImporter:
       name: Y_0
       rect:
         serializedVersion: 2
-        x: 85
-        y: 85
-        width: 342
-        height: 342
+        x: 0
+        y: 0
+        width: 512
+        height: 512
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -177,7 +177,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3d978e81b514446378985cb0ac597241
     internalID: 0
     vertices: []
     indices: 

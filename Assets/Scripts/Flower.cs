@@ -52,6 +52,7 @@ public class Flower : MonoBehaviour
 	}
 	void OnTriggerEnter2D(Collider2D collision)
 	{
+		collision.gameObject.GetComponent<Player>().currentPlayerState = Player.PlayerState.Jump;
 		collision.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = jumpSpeed;
 	}
 }
