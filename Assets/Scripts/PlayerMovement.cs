@@ -9,6 +9,8 @@ using UnityEngine.Assertions.Must;
 
 public class Player : Node2D
 {
+	[SerializeField] float delay = 0f;
+	float timer = 0f;
 	public static event Action<PlayerState> OnPlayerStateEnter, OnPlayerStateExit;
 	public enum PlayerState
 	{
@@ -33,6 +35,19 @@ public class Player : Node2D
 
 	private void Update()
 	{
+		if (InputManager.IsSkipPressed || GameManager.Instance.cutScenePlayed)
+		{
+			timer = delay;
+		}
+		if (timer < delay)
+		{
+			return;
+		}
+		if (!GameManager.Instance.cutScenePlayed)
+		{
+			GameManager.Instance.cutScenePlayed = true;
+		}
+
 		if (GameManager.Instance.pause)
 		{
 			return;
@@ -87,6 +102,11 @@ public class Player : Node2D
 	protected override void FixedUpdate()
 	{
 		base.FixedUpdate();
+		if (timer < delay)
+		{
+			timer += Time.deltaTime;
+			return;
+		}
 		if (rigidbody2D.bodyType == RigidbodyType2D.Dynamic)
 		{
 			rigidbody2D.linearVelocityX = Math.Clamp(rigidbody2D.linearVelocityX, -playerData.maxSpeed, playerData.maxSpeed);

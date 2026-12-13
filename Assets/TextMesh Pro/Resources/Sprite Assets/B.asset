@@ -68,6 +68,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 87ec975f383664745be9cedd31f80707, type: 2}
   - {fileID: 11400000, guid: 4701b9c4970424e6eab74e165dc6df0e, type: 2}
   - {fileID: 11400000, guid: 37fe4d0f6134b4139b6feb48fafd3cc7, type: 2}
+  - {fileID: 11400000, guid: cf7813ab902ee4fc7bdf14035ad50cc0, type: 2}
 --- !u!21 &1378152735712873834
 Material:
   serializedVersion: 8

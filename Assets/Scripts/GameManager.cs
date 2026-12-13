@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
 	public bool froze = false;
 	public bool pause = false;
 	public bool showSeasonGroup = false;
+	public bool cutScenePlayed = false;
 
 	public Player player;
 	public static event Action<Season, Season> OnSeasonChanged;

@@ -9,6 +9,7 @@ public class CameraFollow : MonoBehaviour
 	public GameObject target;
 	private Vector3 targetPosition;
 	private float targetSize;
+	public Vector3 offset = Vector3.zero;
 	private Camera camera;
 	const float DEFAULT_SMOOTH = 0.1f;
 	private float targetSmooth, smooth;
@@ -16,7 +17,6 @@ public class CameraFollow : MonoBehaviour
 	private float clampY = 10f;
 	private void Start()
 	{
-
 		camera = GetComponent<Camera>();
 		targetSmooth = DEFAULT_SMOOTH;
 		smooth = DEFAULT_SMOOTH;
@@ -94,6 +94,7 @@ public class CameraFollow : MonoBehaviour
 			targetSmooth = DEFAULT_SMOOTH;
 		}
 		targetPosition.z = -10;
+		targetPosition += offset;
 
 	}
 }

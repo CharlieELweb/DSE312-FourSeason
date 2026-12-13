@@ -116,12 +116,12 @@ TextureImporter:
       name: Untitled_Artwork 11_0
       rect:
         serializedVersion: 2
-        x: 862
+        x: 0
         y: 0
-        width: 926
-        height: 2064
+        width: 2752
+        height: 3178
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3f9beb0b45c73421faa35259b18042a2
     internalID: 0
     vertices: []
     indices: 

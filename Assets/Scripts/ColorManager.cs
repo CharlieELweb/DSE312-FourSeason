@@ -9,7 +9,7 @@ public class ColorManager : MonoBehaviour
 	private SpriteRenderer spriteRenderer;
 	[SerializeField] private Color spring = Color.white, summer = Color.white, autumn = Color.white, winter = Color.white;
 	Color targetColor = Color.white;
-	private void Awake()
+	private void Start()
 	{
 		tilemap = GetComponent<Tilemap>();
 		camera = GetComponent<Camera>();

@@ -47,6 +47,7 @@ public class InputManager : MonoBehaviour
 	public static bool IsJumpJustPressed;
 	public static bool IsJumpJustReleased;
 	public static bool IsChangePressed;
+	public static bool IsSkipPressed;
 
 	private void Update()
 	{
@@ -54,5 +55,6 @@ public class InputManager : MonoBehaviour
 		IsJumpPressed = playerInput.actions["Jump"].IsPressed();
 		IsJumpJustPressed = playerInput.actions["Jump"].WasPressedThisFrame();
 		IsJumpJustReleased = playerInput.actions["Jump"].WasReleasedThisFrame();
+		IsSkipPressed = playerInput.actions["Skip"].WasReleasedThisFrame();
 	}
 }

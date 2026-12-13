@@ -1,0 +1,33 @@
+=========
+Reference
+=========
+
+
+Art Assets (Used in earlier test versions, all removed from final version)
+
+
+- House, K.M. (2020). fourSeasonsPlatformer_ [tileset]. [online] itch.io. Available at: https://kevins-moms-house.itch.io/four-seasons-platformer-tileset [Accessed 12 Dec. 2026].
+
+- GiMiCkO (2026). Platformer Tileset Template - 16x16 Tileset Template. [online] itch.io. Available at: https://gimicko.itch.io/platformer-tileset-template [Accessed 12 Dec. 2026].
+
+- GiMiCkO (2026). 2D pixel-art character template - 16x16 character animation templates. [online] itch.io. Available at: https://gimicko.itch.io/2d-pixel-art-character-template [Accessed 12 Dec. 2026].
+
+
+UI Elements
+
+
+- Zaksly (2021). Switch Button Icons and Controls. [online] itch.io. Available at: https://zacksly.itch.io/switch-button-icons-and-controls [Accessed 12 Dec. 2026].
+
+
+Ambient Sound Effects
+
+
+- Pixabay (2025). Pixabay. [online] Pixabay.com. Available at: https://pixabay.com [Accessed 12 Dec. 2026].
+
+
+Other Assets
+
+
+- All original soundtracks are composed using Apple Logic Pro software.
+- All art assets are drawn using the iPad Procreate app.
+- Game logo designed using Keynote software.
