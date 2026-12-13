@@ -70,9 +70,9 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Color1: {r: 0.9811321, g: 0.9811321, b: 0.9811321, a: 1}
     - _Color2: {r: 0, g: 0, b: 0, a: 1}
-    - _ColorBottom: {r: 0.14117648, g: 0.14117648, b: 0.14117648, a: 0}
-    - _ColorMiddle: {r: 0, g: 0, b: 0, a: 0}
-    - _ColorTop: {r: 0, g: 0, b: 0, a: 0}
+    - _ColorBottom: {r: 0, g: 0, b: 0, a: 0}
+    - _ColorMiddle: {r: 0.032662213, g: 0, b: 0.5, a: 0}
+    - _ColorTop: {r: 0, g: 0.034136448, b: 0.26415092, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
