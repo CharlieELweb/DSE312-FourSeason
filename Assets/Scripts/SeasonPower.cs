@@ -14,11 +14,60 @@ public class SeasonPower : MonoBehaviour
 	private float targetAlpha = 1f;
 	private bool collected = false;
 
-	void Awake()
+	void Start()
 	{
 		spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+		OnSeasonChanged(GameManager.Season.Spring, GameManager.Instance.season);
 	}
 
+	private void OnEnable()
+	{
+		GameManager.OnSeasonChanged += OnSeasonChanged;
+	}
+
+	private void OnDisable()
+	{
+		GameManager.OnSeasonChanged -= OnSeasonChanged;
+	}
+
+	private void OnSeasonChanged(GameManager.Season oldSeason, GameManager.Season newSeason)
+	{
+		if (!showHint)
+		{
+			return;
+		}
+		switch (newSeason)
+		{
+			case GameManager.Season.Spring:
+				if (season == GameManager.Season.Spring)
+				{
+					GameManager.Instance.textHint.Hide();
+					Destroy(gameObject);
+				}
+				break;
+			case GameManager.Season.Summer:
+				if (season == GameManager.Season.Summer)
+				{
+					GameManager.Instance.textHint.Hide();
+					Destroy(gameObject);
+				}
+				break;
+			case GameManager.Season.Autumn:
+				if (season == GameManager.Season.Autumn)
+				{
+					GameManager.Instance.textHint.Hide();
+					Destroy(gameObject);
+				}
+				break;
+			case GameManager.Season.Winter:
+				if (season == GameManager.Season.Winter)
+				{
+					GameManager.Instance.textHint.Hide();
+					Destroy(gameObject);
+				}
+				break;
+		}
+	}
 
 	void OnTriggerEnter2D(Collider2D collision)
 	{
@@ -61,7 +110,7 @@ public class SeasonPower : MonoBehaviour
 		GameManager.Instance.pause = false;
 		GameManager.Instance.showSeasonGroup = false;
 		showHint = true;
-		GameManager.Instance.textHint.Show("<Sprite Name=\"ZL\"> Change Season");
+		GameManager.Instance.textHint.Show("Left Shift: Change Season");
 	}
 	void Update()
 	{
@@ -79,30 +128,26 @@ public class SeasonPower : MonoBehaviour
 				switch (season)
 				{
 					case GameManager.Season.Spring:
-						GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"X\"> Change Season";
+						GameManager.Instance.textHint.textMeshProUGUI.text = "Arrow Up: Change Season";
 						break;
 					case GameManager.Season.Summer:
-						GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"A\"> Change Season";
+						GameManager.Instance.textHint.textMeshProUGUI.text = "Arrow Right: Change Season";
 						break;
 					case GameManager.Season.Autumn:
-						GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"B\"> Change Season";
+						GameManager.Instance.textHint.textMeshProUGUI.text = "Arrow Down: Change Season";
 						break;
 					case GameManager.Season.Winter:
-						GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"Y\"> Change Season";
+						GameManager.Instance.textHint.textMeshProUGUI.text = "Arrow Left: Change Season";
 						break;
 				}
 
 			}
 			else
 			{
-				GameManager.Instance.textHint.textMeshProUGUI.text = "<Sprite Name=\"ZL\"> Change Season";
+				GameManager.Instance.textHint.textMeshProUGUI.text = "Left Shift: Change Season";
+			}
 
-			}
-			if (GameManager.Instance.season == season)
-			{
-				GameManager.Instance.textHint.Hide();
-				Destroy(gameObject);
-			}
+
 		}
 	}
 }

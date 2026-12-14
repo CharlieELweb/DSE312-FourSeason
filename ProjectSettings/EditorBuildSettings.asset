@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Testing/Custom User ID example.unity
-    guid: 228144dc11273469ba15c23331dd02f4
+    path: Assets/Game.unity
+    guid: e088ee039f1634d448dac883a15e8269
   - enabled: 1
     path: Assets/Scenes/Levels/TestLevel1.unity
     guid: 54019dbf6cd0d4360b2d5b058f547371

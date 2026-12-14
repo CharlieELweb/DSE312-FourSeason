@@ -14,28 +14,86 @@ public class SeasonUI : MonoBehaviour
 	private void Start()
 	{
 		image = GetComponent<Image>();
+		OnSeasonChanged(GameManager.Season.Spring, GameManager.Instance.season);
 
 	}
+	private void OnEnable()
+	{
+		GameManager.OnSeasonChanged += OnSeasonChanged;
+	}
 
+	private void OnDisable()
+	{
+		GameManager.OnSeasonChanged -= OnSeasonChanged;
+	}
+
+	private void OnSeasonChanged(GameManager.Season oldSeason, GameManager.Season newSeason)
+	{
+		switch (newSeason)
+		{
+			case GameManager.Season.Spring:
+				if (season == GameManager.Season.Spring)
+				{
+					targetColor = Color.white;
+					targetSize = 1.2f * Vector3.one;
+				}
+				else
+				{
+					targetColor = Color.gray;
+					targetSize = 0.8f * Vector3.one;
+				}
+				break;
+			case GameManager.Season.Summer:
+				if (season == GameManager.Season.Summer)
+				{
+					targetColor = Color.white;
+					targetSize = 1.2f * Vector3.one;
+				}
+				else
+				{
+					targetColor = Color.gray;
+					targetSize = 0.8f * Vector3.one;
+				}
+				break;
+			case GameManager.Season.Autumn:
+				if (season == GameManager.Season.Autumn)
+				{
+					targetColor = Color.white;
+					targetSize = 1.2f * Vector3.one;
+				}
+				else
+				{
+					targetColor = Color.gray;
+					targetSize = 0.8f * Vector3.one;
+				}
+				break;
+			case GameManager.Season.Winter:
+				if (season == GameManager.Season.Winter)
+				{
+					targetColor = Color.white;
+					targetSize = 1.2f * Vector3.one;
+				}
+				else
+				{
+					targetColor = Color.gray;
+					targetSize = 0.8f * Vector3.one;
+				}
+				break;
+		}
+	}
 	// Update is called once per frame
 	private void Update()
 	{
-		if (GameManager.Instance.canSwap[(int)season])
+		if (!GameManager.Instance.canSwap[(int)season])
 		{
-			if (GameManager.Instance.season == season)
-			{
-				targetColor = Color.white;
-				targetSize = 1.2f * Vector3.one;
-			}
-			else
-			{
-				targetColor = Color.gray;
-				targetSize = 0.8f * Vector3.one;
-			}
+			targetColor = new Color(0, 0, 0, 0);
 		}
 		else
 		{
-			targetColor = new Color(0, 0, 0, 0);
+			if (targetColor.a == 0)
+			{
+				targetColor = Color.gray;
+			}
 		}
 
 		transform.localScale = Vector3.Lerp(transform.localScale, targetSize, 5f * Time.unscaledDeltaTime);

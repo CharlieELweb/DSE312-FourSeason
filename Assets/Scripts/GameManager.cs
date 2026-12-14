@@ -3,7 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Splines.Interpolators;
 using System.Collections.Generic;
-using Abertay.Analytics;
+// using Abertay.Analytics;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -27,6 +27,8 @@ public class GameManager : MonoBehaviour
 	public bool[] canSwap = { true, false, false, true };
 	float targetTimeScale = 1.0f;
 
+	public Vector3 targetPlayerPosition = Vector3.zero;
+
 	public void ChangeToScene(String sceneName, Vector3 playerPosition, float velocityX = 0)
 	{
 		StartCoroutine(TransitionTo(sceneName, playerPosition, velocityX));
@@ -35,13 +37,12 @@ public class GameManager : MonoBehaviour
 	IEnumerator TransitionTo(String sceneName, Vector3 playerPosition, float velocityX = 0)
 	{
 		isTransition = true;
-
+		targetPlayerPosition = playerPosition;
 		transition.SetTrigger("Start");
 		yield return new WaitForSeconds(1f);
 		AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
 		yield return asyncLoad.isDone;
-		yield return new WaitForSeconds(0.05f);
-		player.transform.position = playerPosition;
+		yield return new WaitForSeconds(0.5f);
 		transition.SetTrigger("End");
 
 		player.GetComponent<Rigidbody2D>().linearVelocityX = velocityX;
@@ -141,41 +142,43 @@ public class GameManager : MonoBehaviour
 
 	public void ChangeToSeason(Season newSeason)
 	{
-		if (pause)
-		{
-			return;
-		}
-		if (season == newSeason)
-		{
-			return;
-		}
 		OnSeasonChanged?.Invoke(season, newSeason);
 		season = newSeason;
-		Vector3 pos = GameObject.FindGameObjectsWithTag("Player")[0].transform.position;
-		Dictionary<string, object> eventData = new Dictionary<string, object>
-		{
-			{"Position", pos},
-			{"Time", Time.time},
-			{"Season", newSeason},
-		};
-		AnalyticsManager.SendCustomEvent("ChangeSeason", eventData);
+		// if (pause)
+		// {
+		// 	return;
+		// }
+		// if (season == newSeason)
+		// {
+		// 	return;
+		// }
 
-		switch (newSeason)
-		{
-			case Season.Spring:
-				AnalyticsManager.LogHeatmapEvent("ChangeSeason", pos, Color.green);
-				break;
-			case Season.Summer:
-				AnalyticsManager.LogHeatmapEvent("ChangeSeason", pos, Color.red);
-				break;
-			case Season.Autumn:
-				AnalyticsManager.LogHeatmapEvent("ChangeSeason", pos, Color.orange);
 
-				break;
-			case Season.Winter:
-				AnalyticsManager.LogHeatmapEvent("ChangeSeason", pos, Color.black);
-				break;
-		}
+		// Vector3 pos = GameObject.FindGameObjectsWithTag("Player")[0].transform.position;
+		// Dictionary<string, object> eventData = new Dictionary<string, object>
+		// {
+		// 	{"Position", pos},
+		// 	{"Time", Time.time},
+		// 	{"Season", newSeason},
+		// };
+		// AnalyticsManager.SendCustomEvent("ChangeSeason", eventData);
+
+		// switch (newSeason)
+		// {
+		// 	case Season.Spring:
+		// 		AnalyticsManager.LogHeatmapEvent("ChangeSeason", pos, Color.green);
+		// 		break;
+		// 	case Season.Summer:
+		// 		AnalyticsManager.LogHeatmapEvent("ChangeSeason", pos, Color.red);
+		// 		break;
+		// 	case Season.Autumn:
+		// 		AnalyticsManager.LogHeatmapEvent("ChangeSeason", pos, Color.orange);
+
+		// 		break;
+		// 	case Season.Winter:
+		// 		AnalyticsManager.LogHeatmapEvent("ChangeSeason", pos, Color.black);
+		// 		break;
+		// }
 
 	}
 

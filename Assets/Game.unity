@@ -1415,7 +1415,7 @@ MonoBehaviour:
   textHint: {fileID: 0}
   textCenter: {fileID: 0}
   season: 3
-  transition: {fileID: 0}
+  transition: {fileID: 760177848}
   canSwap: 00000001
 --- !u!4 &529700504
 Transform:

@@ -1,5 +1,5 @@
 using UnityEngine;
-using Abertay.Analytics;
+// using Abertay.Analytics;
 using System.Collections.Generic;
 
 public class LevelMileStone : MonoBehaviour
@@ -15,7 +15,7 @@ public class LevelMileStone : MonoBehaviour
 				{"Time", Time.time},
 				{"Section", section},
 			};
-			AnalyticsManager.SendCustomEvent("LevelMileStone", eventData);
+			// AnalyticsManager.SendCustomEvent("LevelMileStone", eventData);
 			Destroy(gameObject);
 
 		}

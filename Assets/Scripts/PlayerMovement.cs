@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEditor.Experimental.GraphView;
 
 using UnityEngine.InputSystem;
 using Unity.VisualScripting;
@@ -32,7 +31,13 @@ public class Player : Node2D
 	private float coyoteTimer = 0;
 	private float jumpBufferTimer = 0;
 
-
+	private void Start()
+	{
+		if (GameManager.Instance.targetPlayerPosition != Vector3.zero)
+		{
+			transform.position = GameManager.Instance.targetPlayerPosition;
+		}
+	}
 	private void Update()
 	{
 		if (InputManager.IsSkipPressed || GameManager.Instance.cutScenePlayed)

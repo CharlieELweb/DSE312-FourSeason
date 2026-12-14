@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Abertay.Analytics;
+// using Abertay.Analytics;
 using UnityEngine;
 using System.Collections;
 
@@ -45,7 +45,7 @@ public class GreenStar : MonoBehaviour
 				{"Position", transform.position},
 				{"Time", Time.time}
 			};
-		AnalyticsManager.SendCustomEvent("GreenStar", eventData);
+		// AnalyticsManager.SendCustomEvent("GreenStar", eventData);
 		yield return new WaitForSeconds(3f);
 		GameManager.Instance.textCenter.ShowInSecond("You got a\nGreen Star!", 4);
 		yield return new WaitForSeconds(4f);

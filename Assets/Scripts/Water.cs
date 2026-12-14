@@ -1,8 +1,7 @@
-using UnityEditor.ShaderGraph.Drawing.Inspector.PropertyDrawers;
 using UnityEngine;
 using System.Collections.Generic;
 
-[ExecuteAlways]
+// [ExecuteAlways]
 public class Water : MonoBehaviour
 {
 	[SerializeField] private LayerMask layerMask;
@@ -20,18 +19,18 @@ public class Water : MonoBehaviour
 	[SerializeField] private GameObject ice;
 	private BuoyancyEffector2D buoyancyEffector2D;
 	private float targetAlpha = 0;
-	private void OnValidate()
-	{
-		waterVisual = GetComponentInChildren<WaterVisual>();
-		buoyancyEffector2D = GetComponentInChildren<BuoyancyEffector2D>();
-		boxCollider2D = GetComponent<BoxCollider2D>();
-		waterVisual.waterWidth = waterWidth;
-		waterVisual.waterDepth = waterDepth;
-		boxCollider2D.size = new Vector2(waterWidth, 4);
-		ice.transform.localScale = new Vector3(waterWidth, 4, 1);
-		StartCoroutine(waterVisual.CreateSpline());
-		buoyancyEffector2D.transform.localScale = new Vector3(waterWidth, waterDepth, 0);
-	}
+	// private void OnValidate()
+	// {
+	// 	waterVisual = GetComponentInChildren<WaterVisual>();
+	// 	buoyancyEffector2D = GetComponentInChildren<BuoyancyEffector2D>();
+	// 	boxCollider2D = GetComponent<BoxCollider2D>();
+	// 	waterVisual.waterWidth = waterWidth;
+	// 	waterVisual.waterDepth = waterDepth;
+	// 	boxCollider2D.size = new Vector2(waterWidth, 4);
+	// 	ice.transform.localScale = new Vector3(waterWidth, 4, 1);
+	// 	StartCoroutine(waterVisual.CreateSpline());
+	// 	buoyancyEffector2D.transform.localScale = new Vector3(waterWidth, waterDepth, 0);
+	// }
 
 	private void OnEnable()
 	{
@@ -67,6 +66,10 @@ public class Water : MonoBehaviour
 	void Start()
 	{
 		origionPosition = transform.position;
+		boxCollider2D = GetComponent<BoxCollider2D>();
+		waterVisual = GetComponentInChildren<WaterVisual>();
+		buoyancyEffector2D = GetComponentInChildren<BuoyancyEffector2D>();
+
 		OnSeasonChanged(GameManager.Season.Spring, GameManager.Instance.season);
 	}
 	void FixedUpdate()
